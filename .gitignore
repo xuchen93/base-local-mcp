@@ -1,0 +1,70 @@
+# ====================
+# 敏感配置（含密码、密钥、IP 等）
+# ====================
+.mcp.json
+mcp_config.json
+mcp_commands.json
+mcp_server.md
+*.secret
+*.credentials
+*.pem
+*.key
+.env
+.env.*
+
+# Skill / 审计本地凭据；同名 credentials.example.json 模板仍需随代码版本化
+nacos-mcp/skill/credentials.json
+common/audit/credentials.json
+
+# Nacos 变量导出文件由部署方本地生成，含明文密码
+nacos-mcp/variables/
+
+# ====================
+# Python
+# ====================
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
+*.egg
+.venv/
+venv/
+
+# ====================
+# 测试
+# ====================
+.pytest_cache/
+.coverage
+htmlcov/
+.tmp/
+test_results*.md
+
+# ====================
+# arthas-mcp 日志
+# ====================
+arthas-mcp/*.log
+
+# ====================
+# IDE / 编辑器
+# ====================
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# ====================
+# Claude Code / Codex 本地配置
+# ====================
+.claude/settings.local.json
+.codex/config.toml
+
+# ====================
+# OS 杂项
+# ====================
+Thumbs.db
+.DS_Store
+bash.exe.stackdump
+*backup
