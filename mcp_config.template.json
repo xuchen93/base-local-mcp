@@ -1,0 +1,83 @@
+{
+    "_说明": {
+        "顶层结构": "每个 key 对应一个 MCP 服务模块。不需要的模块直接删除整段即可。",
+        "占位符规则": "值包含 <> 表示未填写，等同于该字段/模块未启用。例如 \"jumpserver_host\": \"<>\" 视为未配置该实例。",
+        "多节点": "ssh-mcp、arthas-mcp、jumpserver-mcp 均支持 instances 字段注册多个目标组合。instances 优先于同级的单节点字段。"
+    },
+
+    "ssh-mcp": {
+        "_说明": "单节点直接填写下方字段；多节点时只填 instances，忽略同级的单节点字段。",
+
+        "host": "<SSH 服务器 IP>",
+        "port": 22,
+        "username": "<SSH 用户名>",
+        "password": "<SSH 密码>",
+
+        "instances": {
+            "<实例名，如 dev-server>": {
+                "host": "<SSH 服务器 IP>",
+                "port": 22,
+                "username": "<SSH 用户名>",
+                "password": "<SSH 密码>"
+            }
+        }
+    },
+
+    "jumpserver-mcp": {
+        "_说明": "单节点直接填写 jumpserver_* 和 target_host；多节点时只填 instances，忽略同级的单节点字段。资产根默认自动发现（配置 → Core API → listdir）。",
+
+        "jumpserver_host": "<JumpServer IP>",
+        "jumpserver_port": 2222,
+        "jumpserver_username": "<JumpServer 用户名>",
+        "jumpserver_password": "<JumpServer 密码>",
+        "target_host": "<目标主机 IP 或 主机名>",
+        "connect_mode": "menu",
+        "asset_account": null,
+        "jumpserver_api_url": null,
+        "jumpserver_api_token": null,
+        "jumpserver_api_org": "default",
+        "jumpserver_api_timeout": 3,
+        "base64_fallback": false,
+        "exec_async_threshold": 30,
+
+        "instances": {
+            "<实例名，如 example-instance>": {
+                "jumpserver_host": "<JumpServer IP>",
+                "jumpserver_port": 2222,
+                "jumpserver_username": "<JumpServer 用户名>",
+                "jumpserver_password": "<JumpServer 密码>",
+                "target_host": "<目标主机 IP 或 主机名>"
+            }
+        }
+    },
+
+    "arthas-mcp": {
+        "_说明": "单节点直接填写下方字段；多节点时只填 instances，忽略同级的单节点字段。pod_name 为可选参数，多 Pod 匹配时用于定向选择。",
+
+        "jumpserver_host": "<JumpServer IP>",
+        "jumpserver_port": 2222,
+        "jumpserver_username": "<JumpServer 用户名>",
+        "jumpserver_password": "<JumpServer 密码>",
+        "target_host": "<目标主机 IP 或 主机名>",
+        "service_name": "<Java 服务名，如 example-service>",
+        "pod_name": "<Pod 名称，多 Pod 时必填，如 example-app-6755f7658f-g82fh>",
+
+        "instances": {
+            "<实例名，如 example-instance>": {
+                "jumpserver_host": "<JumpServer IP>",
+                "jumpserver_port": 2222,
+                "jumpserver_username": "<JumpServer 用户名>",
+                "jumpserver_password": "<JumpServer 密码>",
+                "target_host": "<目标主机 IP 或 主机名>",
+                "service_name": "<Java 服务名，如 example-service>",
+                "pod_name": "<Pod 名称，多 Pod 时必填，如 example-app-6755f7658f-g82fh>"
+            }
+        }
+    },
+    "nacos-mcp": {
+        "_说明": "dev/test 的地址与账号、beta/prod 的 MSE 拓扑由环境变量或启动参数提供；此处填写个人 AccessKey。未填写时 dev/test 仍可用，beta/prod 不可用。",
+        "_enabled": true,
+        "aliyun_mse_access_key_id": "<Alibaba Cloud AccessKey ID>",
+        "aliyun_mse_access_key_secret": "<Alibaba Cloud AccessKey Secret>"
+    }
+}

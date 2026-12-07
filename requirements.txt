@@ -1,0 +1,5 @@
+paramiko>=3.0.0
+mcp>=2.0.0,<3.0.0
+loguru>=0.7.0
+# 审计落库驱动；缺失时审计自动降级，不影响 MCP/ skill 主流程。
+psycopg2-binary>=2.9.0
